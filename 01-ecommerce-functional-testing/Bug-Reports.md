@@ -803,3 +803,78 @@ BUG-001 remains open and unresolved pending further technical investigation, cor
 
 ---
 
+## 8. Revision History
+
+### 8.1 Document Revision Record
+
+| Version | Date | Author | Description |
+|---|---|---|---|
+| 1.0 | November 30, 2026 | Michael Upshaw | Initial document creation, defect identification, detailed defect reporting, investigation results, supporting evidence, follow-up validation, and investigation limitations. |
+
+### 8.2 Document Maintenance
+
+This document will be maintained throughout the SauceDemo E-Commerce Functional Testing project.
+
+Future revisions may include:
+
+- Additional confirmed software defects.
+- Updated defect investigation results.
+- Additional supporting evidence.
+- Changes to defect severity or priority.
+- Defect lifecycle status updates.
+- Confirmation testing results.
+- Regression testing results.
+- Verified defect resolutions.
+
+All significant revisions will be recorded in the document revision history.
+
+GitHub commit history provides additional traceability for individual documentation changes.
+
+### 8.3 Defect Status at Initial Publication
+
+| Field | Details |
+|---|---|
+| Defect ID | BUG-001 |
+| Severity | Low |
+| Priority | P3 - Medium |
+| Defect Status | New |
+| Resolution Status | Unresolved |
+| Related Test Case | TC-AUTH-002 |
+| Original Investigation Attempts | 18 |
+| Follow-Up Observations | 2 |
+| Combined Observations | 20 |
+| Combined Reproductions | 16 |
+| Combined Reproduction Rate | 80% |
+| Published Evidence Files | 8 |
+| Technical Root Cause | Not established |
+| Confirmation Testing | Not performed - no correction available |
+
+### 8.4 Document Review
+
+The initial document review will evaluate:
+
+- Defect identification and traceability.
+- Accuracy of reproduction steps.
+- Expected and actual result documentation.
+- Severity and priority justification.
+- Investigation results and metric calculations.
+- Supporting evidence availability.
+- Evidence link functionality.
+- Investigation limitations.
+- Documentation consistency and readability.
+
+Completion of the document review does not indicate that the reported defect has been resolved.
+
+---
+
+**Prepared By:** Michael Upshaw
+
+**Role:** Manual QA Tester (Portfolio Project)
+
+**Project:** SauceDemo E-Commerce Functional Testing
+
+**Document Version:** 1.0
+
+---
+
+*End of Document*
