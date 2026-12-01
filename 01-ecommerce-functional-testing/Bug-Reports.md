@@ -448,3 +448,220 @@ The original functional test case, TC-AUTH-002, remains marked as Pass because t
 Investigation attempts are recorded separately from formal functional test case execution metrics.
 
 ---
+
+## 6. Supporting Evidence
+
+### 6.1 Evidence Overview
+
+Supporting visual evidence was collected during manual functional testing, defect investigation, and follow-up validation of the SauceDemo authentication workflow.
+
+The evidence documents successful authentication, unsuccessful authentication, authentication error message clipping, browser configuration settings, and the observed difference in error message rendering at 100% and 150% browser zoom.
+
+Each evidence file has been assigned a unique evidence identifier to maintain traceability between test cases, defect reports, and investigation results.
+
+All published screenshots are stored in the Screenshots directory within this project.
+
+### 6.2 Evidence Register
+
+| Evidence ID | Related Test Case | Related Defect | Description | Evidence Link |
+|---|---|---|---|---|
+| EVD-001 | TC-AUTH-001 | N/A | Login page before valid authentication | [View Screenshot](Screenshots/TC-AUTH-001_01_Before-Login.png) |
+| EVD-002 | TC-AUTH-001 | N/A | Product inventory page after successful authentication | [View Screenshot](Screenshots/TC-AUTH-001_02_After-Login.png) |
+| EVD-003 | TC-AUTH-002 | N/A | Login form before invalid authentication submission | [View Screenshot](Screenshots/TC-AUTH-002_01_Before-Login.png) |
+| EVD-004 | TC-AUTH-002 | BUG-001 | Authentication error message with visible text clipping | [View Screenshot](Screenshots/TC-AUTH-002_02_After-Login.png) |
+| EVD-005 | TC-AUTH-002 | BUG-001 | Original Microsoft Edge font configuration | [View Screenshot](Screenshots/AUTH-UI_07_Original-Font-Settings.png) |
+| EVD-006 | TC-AUTH-002 | BUG-001 | Defect persists after minimum font size adjustment | [View Screenshot](Screenshots/AUTH-UI_08_Medium-Font_100-Zoom.png) |
+| EVD-007 | TC-AUTH-002 | BUG-001 | Follow-up defect reproduction at 100% browser zoom | [View Screenshot](Screenshots/BUG-001_Follow-Up_01_100-Zoom.png) |
+| EVD-008 | TC-AUTH-002 | BUG-001 | Follow-up workaround confirmation at 150% browser zoom | [View Screenshot](Screenshots/BUG-001_Follow-Up_02_150-Zoom.png) |
+
+### 6.3 Functional Testing Evidence
+
+#### 6.3.1 TC-AUTH-001 — Valid Authentication
+
+**Before Authentication — EVD-001**
+
+![Login page before valid authentication](Screenshots/TC-AUTH-001_01_Before-Login.png)
+
+The application login page is displayed before authentication.
+
+**After Authentication — EVD-002**
+
+![Product inventory after successful authentication](Screenshots/TC-AUTH-001_02_After-Login.png)
+
+The application successfully authenticates the user and displays the product inventory page.
+
+**Functional Test Result:** Pass
+
+#### 6.3.2 TC-AUTH-002 — Invalid Authentication
+
+**Before Authentication — EVD-003**
+
+![Login form before invalid authentication](Screenshots/TC-AUTH-002_01_Before-Login.png)
+
+The login form contains the test username and a masked password before submission.
+
+**After Authentication — EVD-004**
+
+![Authentication error message with clipped text](Screenshots/TC-AUTH-002_02_After-Login.png)
+
+The application rejects the invalid credentials and displays an authentication error message.
+
+A visual defect involving clipped error message text is also observed.
+
+**Functional Test Result:** Pass
+
+**Associated Defect:** BUG-001
+
+### 6.4 Original Defect Investigation Evidence
+
+#### 6.4.1 Original Browser Font Settings — EVD-005
+
+![Original Microsoft Edge font settings](Screenshots/AUTH-UI_07_Original-Font-Settings.png)
+
+The original browser configuration identifies the minimum font size setting as Custom.
+
+The exact numerical value of the custom setting was not recorded.
+
+#### 6.4.2 Minimum Font Size Adjustment — EVD-006
+
+![Authentication error clipping after minimum font size adjustment](Screenshots/AUTH-UI_08_Medium-Font_100-Zoom.png)
+
+The authentication error message clipping remains present after the minimum font size is changed to Medium (Recommended).
+
+The browser was maximized and configured at 100% zoom during the reported observation.
+
+The adjustment did not resolve BUG-001.
+
+### 6.5 Follow-Up Defect Validation
+
+| Field | Details |
+|---|---|
+| Follow-Up Investigation ID | INV-001-FU |
+| Associated Defect | BUG-001 |
+| Related Test Case | TC-AUTH-002 |
+| Tested By | Michael Upshaw |
+| Date | November 30, 2026 |
+| Browser | Microsoft Edge |
+| Window State | Maximized |
+| Minimum Font Size | Medium (Recommended) |
+| Browser Zoom Levels | 100% and 150% |
+| Validation Method | Manual Visual Comparison |
+| Follow-Up Observations | 2 |
+
+Follow-up validation was performed to collect additional visual evidence and confirm whether the previously observed relationship between browser zoom and error message clipping remained reproducible.
+
+These observations were collected after the original investigation and are documented separately to preserve the integrity of the original investigation record.
+
+#### 6.5.1 Follow-Up Observation 01 — 100% Browser Zoom
+
+**Evidence ID:** EVD-007
+
+![BUG-001 reproduced at 100 percent browser zoom](Screenshots/BUG-001_Follow-Up_01_100-Zoom.png)
+
+**Expected Behavior:**
+
+The entire authentication error message should be visible and readable within the error banner.
+
+**Actual Behavior:**
+
+The authentication error message is vertically clipped at the top and bottom of the error banner.
+
+**Defect Reproduction Result:** Reproduced
+
+#### 6.5.2 Follow-Up Observation 02 — 150% Browser Zoom
+
+**Evidence ID:** EVD-008
+
+![BUG-001 not reproduced at 150 percent browser zoom](Screenshots/BUG-001_Follow-Up_02_150-Zoom.png)
+
+**Expected Behavior:**
+
+The entire authentication error message should be visible and readable within the error banner.
+
+**Actual Behavior:**
+
+The complete authentication error message is visible and readable without the previously observed vertical clipping.
+
+**Defect Reproduction Result:** Not Reproduced
+
+#### 6.5.3 Side-by-Side Evidence Comparison
+
+| 100% Browser Zoom | 150% Browser Zoom |
+|---|---|
+| ![Defect reproduced](Screenshots/BUG-001_Follow-Up_01_100-Zoom.png) | ![Defect not reproduced](Screenshots/BUG-001_Follow-Up_02_150-Zoom.png) |
+| Defect reproduced | Defect not reproduced |
+| Error message text vertically clipped | Entire error message visible |
+
+The visual comparison demonstrates that the error message presentation differs between the two reported browser zoom configurations.
+
+The exact zoom percentages were recorded by the tester but are not independently displayed within the screenshots.
+
+### 6.6 Combined Investigation Metrics
+
+| Metric | Original Investigation | Follow-Up Validation | Combined |
+|---|---:|---:|---:|
+| Total Observations | 18 | 2 | 20 |
+| Defect Reproduced | 15 | 1 | 16 |
+| Defect Not Reproduced | 3 | 1 | 4 |
+| Reproduction Rate | 83.3% | 50% | 80% |
+
+#### 6.6.1 Combined Results by Browser Zoom
+
+| Browser Zoom | Observations | Reproduced | Not Reproduced | Reproduction Rate |
+|---|---:|---:|---:|---:|
+| 80% | 1 | 1 | 0 | 100% |
+| 90% | 1 | 1 | 0 | 100% |
+| 100% | 13 | 13 | 0 | 100% |
+| 125% | 1 | 1 | 0 | 100% |
+| 150% | 4 | 0 | 4 | 0% |
+| Total | 20 | 16 | 4 | 80% |
+
+The follow-up observations support the original investigation findings.
+
+BUG-001 was reproduced in all 13 recorded observations at 100% browser zoom and was not reproduced in any of the four recorded observations at 150% browser zoom.
+
+The combined reproduction rate represents the sampled testing configurations and does not establish the likelihood of encountering the defect across all users or environments.
+
+These observations are not additional formal functional test case executions.
+
+### 6.7 Evidence Coverage Summary
+
+| Evidence Category | Screenshot Count |
+|---|---:|
+| Positive Authentication Testing | 2 |
+| Negative Authentication Testing | 2 |
+| Original Defect Investigation | 2 |
+| Follow-Up Defect Validation | 2 |
+| Total Published Screenshots | 8 |
+
+Representative screenshots were retained to demonstrate relevant application behavior.
+
+Individual screenshots are not available for every original investigation attempt.
+
+The original investigation execution log documents the tester's reported observations, while the available screenshots provide supporting visual evidence for selected conditions.
+
+### 6.8 Evidence Integrity and Privacy
+
+Original screenshots are retained separately in local storage.
+
+Published screenshots have been sanitized to remove unrelated personal browser information, including bookmarks and account-related interface elements.
+
+Sanitization was limited to information unrelated to the application behavior being tested.
+
+Relevant application interfaces, authentication results, error messages, and defect behavior were preserved.
+
+No application defects were artificially introduced or modified for the purpose of evidence collection.
+
+Follow-up screenshots are identified separately from original investigation evidence.
+
+### 6.9 Evidence Conclusion
+
+The collected evidence supports the successful execution of positive and negative authentication test cases and the reproducibility of BUG-001 within the tested environment.
+
+The follow-up screenshots demonstrate the difference in authentication error message rendering between the reported 100% and 150% browser zoom configurations.
+
+The available evidence supports the observed workaround but does not establish the underlying technical root cause or confirm a permanent resolution.
+
+BUG-001 remains open and unresolved.
+
+---
