@@ -223,3 +223,228 @@ TC-AUTH-002 remains marked as Pass because the original functional authenticatio
 The additional visual validation failure is documented separately as BUG-001 to maintain accurate test execution results and defect traceability.
 
 ---
+
+## 5. Defect Investigation and Reproduction Results
+
+### 5.1 Investigation Overview
+
+| Field | Details |
+|---|---|
+| Investigation ID | INV-001 |
+| Associated Defect | BUG-001 |
+| Related Test Case | TC-AUTH-002 |
+| Investigated By | Michael Upshaw |
+| Investigation Date | November 30, 2026 |
+| Investigation Method | Manual Defect Reproduction and Environmental Isolation |
+| Investigation Status | Completed |
+| Defect Reproducibility | Confirmed |
+| Technical Root Cause | Not established |
+
+The purpose of this investigation was to determine whether the authentication error message clipping was reproducible and identify environmental conditions that influenced its occurrence.
+
+The investigation included repeated execution of the invalid-password authentication scenario while comparing browser window configurations, zoom levels, and minimum font size settings.
+
+### 5.2 Investigation Objectives
+
+- Determine whether the observed visual defect is consistently reproducible.
+- Evaluate whether browser window size influences the defect.
+- Identify the browser zoom levels at which clipping occurs.
+- Investigate whether minimum font size settings contribute to the issue.
+- Identify a potential workaround.
+- Collect supporting evidence for defect documentation.
+- Distinguish confirmed observations from unverified technical hypotheses.
+
+### 5.3 Controlled Testing Variables
+
+| Variable | Configuration |
+|---|---|
+| Application | SauceDemo |
+| Operating System | macOS |
+| Browser | Microsoft Edge |
+| Username | standard_user |
+| Password | invalid_password |
+| Authentication Scenario | Valid username with invalid password |
+| Browser Window | Resized and maximized |
+| Browser Zoom Levels | 80%, 90%, 100%, 125%, and 150% |
+| Minimum Font Size | Custom and Medium (Recommended) |
+| Browser Profile | Existing profile |
+| Execution Method | Manual |
+
+The application, browser, operating system, and authentication test data remained consistent throughout the investigation.
+
+Environmental variables were adjusted individually where practical to evaluate their relationship with the observed defect.
+
+### 5.4 Investigation Result Definitions
+
+| Result | Definition |
+|---|---|
+| Reproduced | Authentication error message text is visibly clipped. |
+| Not Reproduced | Authentication error message text is fully visible and readable. |
+| Blocked | Environmental or application conditions prevent completion of the investigation attempt. |
+
+These results describe defect reproducibility and are separate from the functional Pass or Fail status of TC-AUTH-002.
+
+### 5.5 Detailed Investigation Execution Log
+
+| Attempt ID | Investigation Phase | Window State | Browser Zoom | Minimum Font Size | Result |
+|---|---|---|---|---|---|
+| INV-001-01 | Original Environment | Resized | 100% | Custom | Reproduced |
+| INV-001-02 | Original Environment | Resized | 100% | Custom | Reproduced |
+| INV-001-03 | Original Environment | Resized | 100% | Custom | Reproduced |
+| INV-001-04 | Window Comparison | Maximized | 100% | Custom | Reproduced |
+| INV-001-05 | Window Comparison | Maximized | 100% | Custom | Reproduced |
+| INV-001-06 | Window Comparison | Maximized | 100% | Custom | Reproduced |
+| INV-001-07 | Zoom Comparison | Maximized | 80% | Custom | Reproduced |
+| INV-001-08 | Zoom Comparison | Maximized | 90% | Custom | Reproduced |
+| INV-001-09 | Zoom Comparison | Maximized | 125% | Custom | Reproduced |
+| INV-001-10 | Additional Zoom Observation | Maximized | 150% | Custom | Not Reproduced |
+| INV-001-11 | Controlled Confirmation | Maximized | 100% | Custom | Reproduced |
+| INV-001-12 | Controlled Confirmation | Maximized | 150% | Custom | Not Reproduced |
+| INV-001-13 | Controlled Confirmation | Maximized | 100% | Custom | Reproduced |
+| INV-001-14 | Controlled Confirmation | Maximized | 150% | Custom | Not Reproduced |
+| INV-001-15 | Controlled Confirmation | Maximized | 100% | Custom | Reproduced |
+| INV-001-16 | Font Size Comparison | Maximized | 100% | Medium | Reproduced |
+| INV-001-17 | Font Size Comparison | Maximized | 100% | Medium | Reproduced |
+| INV-001-18 | Font Size Comparison | Maximized | 100% | Medium | Reproduced |
+
+The initial observation at 150% zoom is included as one investigation attempt. The Custom minimum font size was identified during the subsequent browser settings inspection; its exact numerical value was not recorded.
+
+### 5.6 Investigation Metrics
+
+| Metric | Result |
+|---|---:|
+| Total Investigation Attempts | 18 |
+| Completed Attempts | 18 |
+| Reproduced | 15 |
+| Not Reproduced | 3 |
+| Blocked | 0 |
+| Overall Reproduction Rate | 83.3% |
+| Reproduction Rate at 100% Zoom | 100% |
+| Reproduction Rate at 150% Zoom | 0% |
+
+#### Reproduction Rate Formula
+
+Reproduction Rate = Reproduced Attempts / Completed Unblocked Attempts x 100
+
+Overall Reproduction Rate = (15 / 18) x 100 = 83.3%
+
+The overall reproduction rate represents the combined results across the tested environmental configurations. It does not represent the probability of encountering the defect in general application usage.
+
+### 5.7 Browser Zoom Comparison
+
+| Browser Zoom | Attempts | Reproduced | Not Reproduced | Reproduction Rate |
+|---|---:|---:|---:|---:|
+| 80% | 1 | 1 | 0 | 100% |
+| 90% | 1 | 1 | 0 | 100% |
+| 100% | 12 | 12 | 0 | 100% |
+| 125% | 1 | 1 | 0 | 100% |
+| 150% | 3 | 0 | 3 | 0% |
+| Total | 18 | 15 | 3 | 83.3% |
+
+The defect was reproduced at 80%, 90%, 100%, and 125% browser zoom.
+
+At 150% browser zoom, the authentication error message was reported as fully visible, and the clipping was not reproduced.
+
+The results indicate a relationship between browser zoom and the observed rendering behavior.
+
+However, the exact zoom threshold at which the clipping disappears has not been established.
+
+### 5.8 Browser Window Size Comparison
+
+| Window Configuration | Browser Zoom | Minimum Font Size | Attempts | Reproduced |
+|---|---|---|---:|---:|
+| Resized | 100% | Custom | 3 | 3 |
+| Maximized | 100% | Custom | 6 | 6 |
+
+The defect persisted in both resized and maximized browser window configurations.
+
+Maximizing the browser window did not eliminate the clipping under the tested conditions.
+
+Exact viewport dimensions were not recorded. Therefore, the investigation does not establish that viewport dimensions have no influence on the defect.
+
+### 5.9 Controlled Zoom Confirmation
+
+An alternating A-B-A-B-A testing sequence was performed to evaluate whether the defect consistently appeared and disappeared when switching between 100% and 150% browser zoom.
+
+| Sequence | Browser Zoom | Observation | Result |
+|---|---|---|---|
+| A1 | 100% | Error message text clipped | Reproduced |
+| B1 | 150% | Error message fully visible | Not Reproduced |
+| A2 | 100% | Error message text clipped | Reproduced |
+| B2 | 150% | Error message fully visible | Not Reproduced |
+| A3 | 100% | Error message text clipped | Reproduced |
+
+The defect consistently returned when the browser zoom was restored to 100%.
+
+The defect was not reproduced when the browser zoom was increased to 150%.
+
+This controlled comparison provides evidence that browser zoom influences the reproducibility of the visual issue under the tested conditions.
+
+### 5.10 Minimum Font Size Investigation
+
+During the browser appearance settings inspection, the minimum font size was identified as Custom.
+
+A hypothesis was established that the custom minimum font size could contribute to the authentication error message clipping.
+
+The minimum font size was changed to Medium (Recommended) within the existing Microsoft Edge profile.
+
+The browser remained maximized at 100% zoom.
+
+| Minimum Font Size | Browser Zoom | Window State | Attempts | Reproduced |
+|---|---|---|---:|---:|
+| Custom | 100% | Maximized | 6 | 6 |
+| Medium (Recommended) | 100% | Maximized | 3 | 3 |
+
+Changing the minimum font size from Custom to Medium (Recommended) did not resolve the defect.
+
+The investigation establishes that the original custom minimum font size was not required for the issue to occur.
+
+The influence of other font sizes, browser preferences, extensions, or rendering settings remains unverified.
+
+### 5.11 Investigation Findings
+
+| Investigation Area | Finding |
+|---|---|
+| Defect Reproducibility | Confirmed |
+| Original Environment | Defect reproduced consistently |
+| Maximized Window | Defect persisted |
+| Reduced Browser Zoom | Defect reproduced at 80% and 90% |
+| Standard Browser Zoom | Defect reproduced at 100% |
+| Increased Browser Zoom | Defect reproduced at 125% |
+| 150% Browser Zoom | Defect not reproduced |
+| Minimum Font Size Adjustment | Did not resolve the defect |
+| Authentication Functionality | Operated as expected |
+| Potential Workaround | Increase browser zoom to 150% |
+| Technical Root Cause | Not established |
+
+### 5.12 Technical Hypothesis
+
+The observed behavior may be associated with the rendering, sizing, text wrapping, or overflow handling of the authentication error banner.
+
+Browser zoom can influence effective viewport dimensions and the presentation of page elements.
+
+However, no source code inspection, CSS analysis, or browser developer tools investigation was performed to establish the underlying technical cause.
+
+These possibilities are hypotheses and must not be interpreted as confirmed root cause findings.
+
+### 5.13 Investigation Conclusion
+
+BUG-001 is a reproducible visual defect affecting the readability of the authentication error message displayed after an unsuccessful login attempt.
+
+The defect was reproduced in 15 of 18 investigation attempts across multiple browser configurations.
+
+At 100% browser zoom, the defect was reproduced in all 12 reported investigation attempts.
+
+At 150% browser zoom, the defect was not reproduced in any of the three reported observations.
+
+Changing the browser minimum font size did not eliminate the issue.
+
+The investigation provides sufficient evidence to document BUG-001 as a confirmed, environment-dependent visual defect within the tested Microsoft Edge and macOS environment.
+
+The defect remains unresolved, and further technical investigation would be required to determine the underlying cause and implement a permanent correction.
+
+The original functional test case, TC-AUTH-002, remains marked as Pass because the application correctly rejected invalid credentials and displayed an authentication error message.
+
+Investigation attempts are recorded separately from formal functional test case execution metrics.
+
+---
