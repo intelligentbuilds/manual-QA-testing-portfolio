@@ -9,9 +9,9 @@
 | Application URL | https://www.saucedemo.com/ |
 | Prepared By | Michael Upshaw |
 | Role | Manual QA Tester (Portfolio Project) |
-| Document Version | 1.0 |
+| Document Version | 1.1 |
 | Date Created | November 30, 2026 |
-| Last Updated | November 30, 2026 |
+| Last Updated | December 2, 2026 |
 | Document Status | In Progress |
 | Testing Method | Manual Software Testing |
 
@@ -33,7 +33,7 @@ The objective of this document is to provide clear, accurate, and actionable inf
 
 | Defect ID | Module | Defect Title | Severity | Priority | Status | Related Test Case |
 |---|---|---|---|---|---|---|
-| BUG-001 | Authentication | Authentication error message text is clipped within the error banner at multiple browser zoom levels | Low | P3 - Medium | New | TC-AUTH-002 |
+| BUG-001 | Authentication | Authentication error message text is clipped within the error banner at multiple browser zoom levels | Low | P3 - Medium | New | TC-AUTH-002, TC-AUTH-003 |
 
 ### 3.1 Defect Metrics
 
@@ -69,7 +69,7 @@ The objective of this document is to provide clear, accurate, and actionable inf
 | Reported By | Michael Upshaw |
 | Date Identified | November 30, 2026 |
 | Date Reported | November 30, 2026 |
-| Related Test Case | TC-AUTH-002 |
+| Related Test Cases | TC-AUTH-002, TC-AUTH-003 |
 | Assigned To | Unassigned |
 | Resolution | Unresolved |
 | Root Cause | Not established |
@@ -83,6 +83,8 @@ However, portions of the error message text are vertically clipped at the top an
 The issue was initially discovered during the execution of TC-AUTH-002 and was subsequently reproduced through controlled testing involving different browser window configurations, browser zoom levels, and minimum font size settings.
 
 Authentication functionality continues to operate as expected. The defect affects the visual presentation and readability of the authentication error message.
+
+On December 2, 2026, BUG-001 was reproduced during the execution of TC-AUTH-003 using an invalid username and a valid password. This additional occurrence confirms that the observed visual defect is not limited to the original invalid-password authentication scenario. Authentication functionality continued to operate as expected.
 
 #### 4.1.3 Test Environment
 
@@ -212,15 +214,18 @@ This is an observed environment-specific workaround and not a permanent resoluti
 
 | Field | Details |
 |---|---|
-| Test Case ID | TC-AUTH-002 |
-| Test Case Title | Verify login with an invalid password |
-| Functional Test Result | Pass |
-| Associated Defect | BUG-001 |
-| Defect Category | UI / Visual |
+#### 4.1.14 Related Test Case Status
 
-TC-AUTH-002 remains marked as Pass because the original functional authentication expectations were satisfied.
+| Test Case ID | Test Case Title | Functional Result | Associated Defect |
+|---|---|---|---|
+| TC-AUTH-002 | Verify login with an invalid password | Pass | BUG-001 |
+| TC-AUTH-003 | Verify login with an invalid username | Pass | BUG-001 |
 
-The additional visual validation failure is documented separately as BUG-001 to maintain accurate test execution results and defect traceability.
+Both functional test cases remain marked as Pass because the expected authentication behavior was satisfied.
+
+The visual defect is documented separately as BUG-001.
+
+Multiple test cases are associated with the same defect to maintain traceability and prevent duplicate defect reporting.
 
 ---
 
@@ -473,6 +478,8 @@ All published screenshots are stored in the Screenshots directory within this pr
 | EVD-006 | TC-AUTH-002 | BUG-001 | Defect persists after minimum font size adjustment | [View Screenshot](Screenshots/AUTH-UI_08_Medium-Font_100-Zoom.png) |
 | EVD-007 | TC-AUTH-002 | BUG-001 | Follow-up defect reproduction at 100% browser zoom | [View Screenshot](Screenshots/BUG-001_Follow-Up_01_100-Zoom.png) |
 | EVD-008 | TC-AUTH-002 | BUG-001 | Follow-up workaround confirmation at 150% browser zoom | [View Screenshot](Screenshots/BUG-001_Follow-Up_02_150-Zoom.png) |
+| EVD-009 | TC-AUTH-003 | N/A | Login form containing an invalid username before authentication submission | [View Screenshot](Screenshots/TC-AUTH-003_01_Before-Login.png) |
+| EVD-010 | TC-AUTH-003 | BUG-001 | Authentication error message clipping reproduced using an invalid username | [View Screenshot](Screenshots/TC-AUTH-003_02_After-Login.png) |
 
 ### 6.3 Functional Testing Evidence
 
@@ -511,6 +518,50 @@ A visual defect involving clipped error message text is also observed.
 **Functional Test Result:** Pass
 
 **Associated Defect:** BUG-001
+
+#### 6.3.3 TC-AUTH-003 — Invalid Username Authentication
+
+**Execution Date:** December 2, 2026
+
+**Test Data:**
+
+- Username: `invalid_user`
+- Password: `secret_sauce`
+
+**Before Authentication — EVD-009**
+
+![Login form before invalid username authentication](Screenshots/TC-AUTH-003_01_Before-Login.png)
+
+The login form contains an invalid username and a masked password before submission.
+
+**After Authentication — EVD-010**
+
+![BUG-001 reproduced during invalid username authentication](Screenshots/TC-AUTH-003_02_After-Login.png)
+
+The application correctly rejects the invalid username and displays an authentication error message.
+
+Red error indicators appear beside both credential fields. The user remains on the login page and is not redirected to the product inventory page.
+
+The authentication error message exhibits the same vertical text clipping previously documented under BUG-001.
+
+**Reported Browser Configuration:**
+
+- Browser: Microsoft Edge
+- Operating System: macOS
+- Browser Zoom: 100%
+- Window State: Maximized
+
+**Functional Test Result:** Pass
+
+**Defect Reproduction Result:** Reproduced
+
+**Associated Defect:** BUG-001
+
+**New Confirmed Defects:** None
+
+This occurrence was identified during formal functional test execution and is recorded separately from the original controlled defect investigation and follow-up validation.
+
+The technical root cause remains unconfirmed.
 
 ### 6.4 Original Defect Investigation Evidence
 
@@ -629,10 +680,10 @@ These observations are not additional formal functional test case executions.
 | Evidence Category | Screenshot Count |
 |---|---:|
 | Positive Authentication Testing | 2 |
-| Negative Authentication Testing | 2 |
+| Negative Authentication Testing | 4 |
 | Original Defect Investigation | 2 |
 | Follow-Up Defect Validation | 2 |
-| Total Published Screenshots | 8 |
+| Total Published Screenshots | 10 |
 
 Representative screenshots were retained to demonstrate relevant application behavior.
 
@@ -698,12 +749,13 @@ Documenting these limitations ensures that investigation findings are interprete
 
 ### 7.4 Testing Coverage Limitations
 
-The investigation focused on authentication error message clipping when a valid username and invalid password were submitted.
+The original controlled investigation focused on authentication error message clipping when a valid username and invalid password were submitted.
 
+Subsequent functional testing on December 2, 2026, confirmed that the defect also occurs when an invalid username and valid password are submitted.
 The following scenarios were not evaluated as part of this specific defect investigation:
 
-- Authentication error messages generated by other invalid credential combinations.
-- Authentication behavior associated with other SauceDemo user accounts.
+- Authentication error messages generated by credential combinations other than the two confirmed invalid authentication scenarios.
+- - Authentication behavior associated with other SauceDemo user accounts.
 - Browser zoom levels outside the selected investigation configurations.
 - Exact zoom thresholds between 125% and 150%.
 - Mobile and tablet browser configurations.
@@ -724,7 +776,7 @@ These scenarios may be considered during future testing but are not included in 
 | LIM-016 | Published screenshots contain privacy-related redactions. | Unrelated browser information is excluded from public evidence. |
 | LIM-017 | Testing was conducted by a single tester. | Independent reproduction by another tester has not been established. |
 
-Eight representative screenshots were retained and published to support functional testing, defect investigation, and follow-up validation.
+Ten representative screenshots were retained and published to support functional testing, defect investigation, and follow-up validation.
 
 The absence of individual screenshots for every observation is acknowledged to maintain transparency and evidence integrity.
 
@@ -810,6 +862,7 @@ BUG-001 remains open and unresolved pending further technical investigation, cor
 | Version | Date | Author | Description |
 |---|---|---|---|
 | 1.0 | November 30, 2026 | Michael Upshaw | Initial document creation, defect identification, detailed defect reporting, investigation results, supporting evidence, follow-up validation, and investigation limitations. |
+| 1.1 | December 2, 2026 | Michael Upshaw | Expanded BUG-001 coverage to include TC-AUTH-003, added supporting evidence EVD-009 and EVD-010, and updated defect traceability and testing coverage limitations. |
 
 ### 8.2 Document Maintenance
 
